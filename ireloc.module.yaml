@@ -1,0 +1,23 @@
+name: "iReloc Anti-Snapback"
+description: "阻断 Apple 定位校验域名（gs-loc）的回传，避免长距离虚拟定位被系统拽回真实位置；只拦定位校验，不影响 Apple 地图等正常功能。"
+author: "cxk9999"
+homepage: "https://github.com/cxk9999/egern-modules"
+icon: "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Apple_01.png"
+
+# 原 Loon/Surge 规则：
+#   DOMAIN-SUFFIX,gs-loc.apple.com,REJECT
+#   DOMAIN-SUFFIX,gs-loc-cn.apple.com,REJECT
+#   DOMAIN-KEYWORD,gs-loc,REJECT
+rules:
+  - domain_suffix:
+      match: "gs-loc.apple.com"
+      policy: REJECT
+
+  - domain_suffix:
+      match: "gs-loc-cn.apple.com"
+      policy: REJECT
+
+  # 兜底：其他区域/子域的 gs-loc 定位校验域名
+  - domain_keyword:
+      match: "gs-loc"
+      policy: REJECT
